@@ -208,7 +208,7 @@ select.chip.active { border-color: var(--brass); color: var(--brass-hi); }
 .ing li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
 .ing li:last-child { border-bottom: none; }
 .ing .q { font-variant-numeric: tabular-nums; color: var(--brass-hi); text-align: right; white-space: nowrap; }
-.note { margin-top: 14px; font-size: 14px; color: var(--muted); padding: 10px 14px; border-left: 2px solid var(--brass); background: rgba(212, 175, 106, 0.05); border-radius: 0 8px 8px 0; }
+.note { margin-top: 14px; font-size: 14px; color: var(--muted); padding: 10px 14px; border: 1px solid var(--line-strong); background: rgba(212, 175, 106, 0.06); border-radius: 10px; }
 
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .steps li { position: relative; padding: 0 0 12px 38px; counter-increment: s; }
