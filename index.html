@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le Carnet · cocktails</title>
+  <meta name="description" content="Mon carnet de cocktails : les classiques IBA et mes créations.">
+  <meta name="theme-color" content="#0e0b09">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Le Carnet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500&family=Poiret+One&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Le Carnet, accueil">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22l-11 12z" fill="none" stroke="#d4af6a" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10h16l-8 8z" fill="#b3242a"/><path d="M16 19v8M11 27h10" stroke="#d4af6a" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="brand-name">Le Carnet</span>
+    </a>
+    <nav class="topnav" aria-label="Navigation principale">
+      <a href="#/" data-nav="list">Cocktails</a>
+      <a href="#/creations" data-nav="creations">Mes créations</a>
+      <a href="#/carte" data-nav="carte">Carte de bar</a>
+      <a href="#/reglages" data-nav="reglages">Réglages</a>
+    </nav>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Navigation principale">
+    <a href="#/" data-nav="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16l-8 9z"/><path d="M12 14v6M8 20h8"/></svg>Cocktails</a>
+    <a href="#/creations" data-nav="creations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>Créations</a>
+    <a href="#/carte" data-nav="carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Carte</a>
+    <a href="#/reglages" data-nav="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Réglages</a>
+  </nav>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirm">
+    <h3 id="confirm-title"></h3>
+    <p id="confirm-text"></p>
+    <div class="btn-row">
+      <button class="btn" value="cancel" id="confirm-cancel">Annuler</button>
+      <button class="btn btn-danger" value="ok" id="confirm-ok"></button>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
