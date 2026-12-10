@@ -69,7 +69,7 @@ export function renderList(el, mode) {
   const list = sortList(pool.filter((c) => matches(c, { ...st, cat: creations ? "" : st.cat })), st.sort);
   const active = ["base", "taste", "glass", "method"].some((k) => st[k]) || st.fav || st.q || (!creations && st.cat);
 
-  const catChips = creations ? "" : ["", "unforgettables", "contemporary", "new-era", "creation"].map((k) => {
+  const catChips = creations ? "" : ["", "unforgettables", "contemporary", "new-era", "classics", "sans", "creation"].map((k) => {
     const n = k ? pool.filter((c) => c.cat === k).length : pool.length;
     return `<button class="chip" data-cat="${k}" aria-pressed="${st.cat === k}">${k ? L.cat[k] : "Tous"} <span class="count">${n}</span></button>`;
   }).join("");
@@ -82,7 +82,7 @@ export function renderList(el, mode) {
   } else if (!list.length) {
     body = `<div class="empty"><h3>Aucun cocktail ne correspond</h3><p>Essaie un autre mot ou retire un filtre.</p><button class="btn" data-reset>Effacer les filtres</button></div>`;
   } else if (st.sort === "cat" && !creations && !st.cat) {
-    body = ["creation", "unforgettables", "contemporary", "new-era"].map((k) => {
+    body = ["creation", "unforgettables", "contemporary", "new-era", "classics", "sans"].map((k) => {
       const part = list.filter((c) => c.cat === k);
       if (!part.length) return "";
       return `<h2 class="section-title">${L.cat[k]} <small>${part.length}</small></h2><div class="grid">${part.map(card).join("")}</div>`;
@@ -94,7 +94,7 @@ export function renderList(el, mode) {
   el.innerHTML = `
     <div class="list-head">
       <div>
-        <p class="eyebrow">${creations ? "Carnet de création" : "Les classiques IBA & mes recettes"}</p>
+        <p class="eyebrow">${creations ? "Carnet de création" : "Les classiques, les modernes & mes recettes"}</p>
         <h1 class="page-title">${creations ? "Mes créations" : "Cocktails"}</h1>
       </div>
       ${creations ? `<a class="btn btn-primary" href="#/nouveau">${icon.plus} Nouvelle création</a>` : ""}

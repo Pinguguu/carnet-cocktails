@@ -1,10 +1,10 @@
 // Service worker : l'app fonctionne hors ligne une fois visitée.
-const VERSION = "carnet-v1";
+const VERSION = "carnet-v2";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/app.js", "js/store.js", "js/db.js", "js/util.js", "js/ui.js", "js/visual.js",
   "js/views/list.js", "js/views/detail.js", "js/views/edit.js", "js/views/menu.js", "js/views/settings.js",
-  "data/index.js", "data/unforgettables.js", "data/contemporary.js", "data/new-era.js",
+  "data/index.js", "data/unforgettables.js", "data/contemporary.js", "data/new-era.js", "data/classics.js", "data/mocktails.js",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
 ];
 

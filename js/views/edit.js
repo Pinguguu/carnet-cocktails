@@ -56,7 +56,7 @@ export function renderEdit(el, { id, from }) {
     <a class="back" href="${id ? `#/c/${encodeURIComponent(id)}` : "#/creations"}">${icon.back} Annuler</a>
     <p class="eyebrow">${isNew ? "Nouvelle création" : creation ? "Modifier ma création" : "Modifier un classique"}</p>
     <h1 class="page-title" style="margin-bottom:22px">${isNew ? (from ? "Créer une variante" : "Nouveau cocktail") : esc(d.name)}</h1>
-    ${!creation ? `<p class="note" style="margin:-8px 0 20px">Tes changements remplacent la recette IBA dans ton carnet. Tu pourras toujours « Rétablir l'original » depuis la fiche.</p>` : ""}
+    ${!creation ? `<p class="note" style="margin:-8px 0 20px">Tes changements remplacent la recette d'origine dans ton carnet. Tu pourras toujours « Rétablir l'original » depuis la fiche.</p>` : ""}
     <form class="form-layout" novalidate>
       <div>
         <section class="panel">

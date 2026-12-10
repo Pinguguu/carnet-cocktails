@@ -1,4 +1,5 @@
 import * as S from "./store.js";
+import { FILTER_DEFS } from "./visual.js";
 import { renderList } from "./views/list.js";
 import { renderDetail } from "./views/detail.js";
 import { renderEdit } from "./views/edit.js";
@@ -6,6 +7,7 @@ import { renderMenu } from "./views/menu.js";
 import { renderSettings } from "./views/settings.js";
 
 const view = document.getElementById("view");
+document.body.insertAdjacentHTML("afterbegin", FILTER_DEFS);
 
 const routes = [
   [/^\/?$/, () => renderList(view, "all"), "list"],

@@ -6,6 +6,8 @@ export const L = {
     unforgettables: "Inoubliables",
     contemporary: "Classiques contemporains",
     "new-era": "Nouvelle ère",
+    classics: "Grands classiques",
+    sans: "Sans alcool",
     creation: "Mes créations",
   },
   base: {
@@ -18,8 +20,8 @@ export const L = {
     cremeux: "Crémeux", petillant: "Pétillant", herbace: "Herbacé", epice: "Épicé",
   },
   glass: {
-    coupe: "Coupe", martini: "Verre à martini", rocks: "Old fashioned", highball: "Highball", flute: "Flûte",
-    wine: "Verre à vin", hurricane: "Hurricane", irish: "Verre à Irish coffee", mug: "Mug en cuivre",
+    coupe: "Coupe", nicknora: "Nick & Nora", martini: "Verre à martini", rocks: "Old fashioned", highball: "Highball", flute: "Flûte",
+    wine: "Verre à vin", copa: "Verre ballon", hurricane: "Hurricane", irish: "Verre à Irish coffee", mug: "Mug en cuivre",
     julep: "Timbale à julep", tiki: "Mug tiki",
   },
   method: {
@@ -32,7 +34,8 @@ export const L = {
     "orange-slice": "Tranche d'orange", "lime-wheel": "Rondelle de citron vert", "lime-wedge": "Quartier de citron vert",
     grapefruit: "Pamplemousse", cherry: "Cerise", olive: "Olive", mint: "Menthe", basil: "Basilic",
     pineapple: "Ananas", berries: "Fruits rouges", cucumber: "Concombre", celery: "Céleri", chili: "Piment",
-    ginger: "Gingembre confit", nutmeg: "Muscade râpée", "coffee-beans": "Grains de café",
+    ginger: "Gingembre confit", cinnamon: "Bâton de cannelle", passionfruit: "Fruit de la passion",
+    onion: "Oignons grelots", rosemary: "Romarin", nutmeg: "Muscade râpée", "coffee-beans": "Grains de café",
     "sugar-rim": "Bord givré au sucre", "salt-rim": "Bord givré au sel", umbrella: "Ombrelle",
   },
 };

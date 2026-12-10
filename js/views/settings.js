@@ -45,11 +45,11 @@ export function renderSettings(el) {
 
       <section class="panel">
         <h2>Tout effacer</h2>
-        <p>Supprime toutes tes créations, modifications, photos, notes et ta carte. Les classiques IBA reviennent à leur état d'origine.</p>
+        <p>Supprime toutes tes créations, modifications, photos, notes et ta carte. Les classiques reviennent à leur état d'origine.</p>
         <button class="btn btn-danger" data-act="wipe">${icon.trash} Effacer toutes mes données</button>
       </section>
 
-      <p class="muted" style="font-size:13px">Recettes de référence : liste officielle de l'International Bartenders Association (IBA). Les textes historiques résument les versions les plus répandues : les origines de nombreux cocktails restent débattues.</p>
+      <p class="muted" style="font-size:13px">Recettes de référence : liste officielle de l'International Bartenders Association (IBA) pour les trois premières catégories, recettes les plus répandues pour les autres. Les textes historiques résument les versions les plus répandues : les origines de nombreux cocktails restent débattues.</p>
     </div>`;
 
   el.onclick = async (e) => {

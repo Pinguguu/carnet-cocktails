@@ -41,7 +41,7 @@ export function renderDetail(el, id) {
   const from = sessionStorage.getItem("from-nav") === "creations" ? "#/creations" : "#/";
   const steps = String(c.steps || "").split(/\n+/).filter(Boolean);
   const tags = [...(c.base || []).map((b) => L.base[b]), ...(c.taste || []).map((t) => L.taste[t])].filter(Boolean);
-  const eyebrow = creation ? "Ma création" : `${L.cat[c.cat]} · IBA${modified ? " · version modifiée" : ""}`;
+  const eyebrow = creation ? "Ma création" : `${L.cat[c.cat]}${c.iba ? " · IBA" : ""}${modified ? " · version modifiée" : ""}`;
 
   el.innerHTML = `
   <article>
@@ -150,7 +150,7 @@ export function renderDetail(el, id) {
       case "print":
         return window.print();
       case "reset": {
-        const ok = await confirmDialog(`Rétablir « ${c.name} » ?`, "Tes modifications seront remplacées par la recette IBA d'origine.", "Rétablir l'original");
+        const ok = await confirmDialog(`Rétablir « ${c.name} » ?`, "Tes modifications seront remplacées par la recette d'origine.", "Rétablir l'original");
         if (ok) { await S.resetOriginal(id); toast("Recette d'origine rétablie"); refresh(); }
         return;
       }
