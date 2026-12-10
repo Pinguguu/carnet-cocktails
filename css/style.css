@@ -145,11 +145,12 @@ select.chip.active { border-color: var(--brass); color: var(--brass-hi); }
 }
 .card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
 .card-visual {
-  aspect-ratio: 5 / 5.2; display: grid; place-items: center;
+  aspect-ratio: 5 / 5.2; display: grid; place-items: center; grid-template: 100% / 100%; overflow: hidden;
   background: var(--paper);
 }
 .card-visual svg { width: 86%; height: 96%; }
 .card-visual img { width: 100%; height: 100%; object-fit: cover; }
+.card-visual img.illu, .hero-visual img.illu { object-fit: contain; mix-blend-mode: multiply; }
 .card-body { padding: 10px 14px 14px; border-top: 1px solid var(--line); }
 .card-name { font: 600 19px/1.2 var(--font-serif); margin: 0 0 2px; }
 .card-meta { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

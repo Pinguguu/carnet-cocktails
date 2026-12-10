@@ -1,5 +1,5 @@
 import * as S from "../store.js";
-import { cocktailSVG } from "../visual.js";
+import { cocktailVisual } from "../visual.js";
 import { esc, L, normalize, avg, stars } from "../util.js";
 import { icon } from "../ui.js";
 import { refresh } from "../app.js";
@@ -46,7 +46,7 @@ export function card(c) {
   const meta = [(c.base || []).map((b) => L.base[b]).slice(0, 2).join(", "), L.method[c.method]].filter(Boolean).join(" · ");
   const r = ratingOf(c);
   return `<a class="card" href="#/c/${encodeURIComponent(c.id)}">
-    <div class="card-visual">${photo ? `<img src="${photo}" alt="Photo : ${esc(c.name)}" loading="lazy">` : cocktailSVG(c, { animate: false })}</div>
+    <div class="card-visual">${photo ? `<img src="${photo}" alt="Photo : ${esc(c.name)}" loading="lazy">` : cocktailVisual(c, { animate: false })}</div>
     ${c.cat === "creation" ? `<span class="card-badge">Création</span>` : S.isModified(c.id) ? `<span class="card-badge">Modifié</span>` : ""}
     <button class="card-fav" data-fav="${esc(c.id)}" aria-pressed="${fav}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"} : ${esc(c.name)}">${fav ? icon.heart : icon.heartO}</button>
     <div class="card-body">

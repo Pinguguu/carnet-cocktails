@@ -159,6 +159,17 @@ function garnishSVG(key, g, ctx) {
 /* ---------------- Verre ---------------- */
 const MINT = "#bfe4da";
 
+import { ILLUSTRATED } from "../data/illustrations.js";
+
+/** Illustration peinte si elle existe, sinon le dessin automatique. */
+export function cocktailVisual(c, opts = {}) {
+  if (c && ILLUSTRATED.has(c.id) && c.cat !== "creation") {
+    const alt = "Illustration : " + String(c.name || "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[m]);
+    return `<img class="illu" src="images/${c.id}.webp" alt="${alt}" width="800" height="840"${opts.animate === false ? ' loading="lazy"' : ""}>`;
+  }
+  return cocktailSVG(c, opts);
+}
+
 export function cocktailSVG(c, { size = "", animate = true } = {}) {
   const g = G[c.glass] || G.coupe;
   const id = "v" + ++seq;

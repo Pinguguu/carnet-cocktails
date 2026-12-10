@@ -1,5 +1,5 @@
 import * as S from "../store.js";
-import { cocktailSVG } from "../visual.js";
+import { cocktailVisual } from "../visual.js";
 import { esc, L, fmtQty, totalMl, fmtDate, stars, avg } from "../util.js";
 import { icon, toast, confirmDialog } from "../ui.js";
 import { refresh } from "../app.js";
@@ -48,7 +48,7 @@ export function renderDetail(el, id) {
     <a class="back" href="${from}">${icon.back} Tous les cocktails</a>
     <div class="detail-hero">
       <figure class="hero-visual" style="margin:0">
-        ${photo && local.showPhoto ? `<img src="${photo}" alt="Photo : ${esc(c.name)}">` : cocktailSVG(c)}
+        ${photo && local.showPhoto ? `<img src="${photo}" alt="Photo : ${esc(c.name)}">` : cocktailVisual(c)}
         ${photo ? `<div class="visual-toggle" role="group" aria-label="Visuel"><button data-visual="photo" aria-pressed="${local.showPhoto}">Photo</button><button data-visual="svg" aria-pressed="${!local.showPhoto}">Illustration</button></div>` : ""}
       </figure>
       <div>
