@@ -1,5 +1,5 @@
 // Service worker : l'app fonctionne hors ligne une fois visitée.
-const VERSION = "carnet-v2";
+const VERSION = "carnet-v3";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
   "js/app.js", "js/store.js", "js/db.js", "js/util.js", "js/ui.js", "js/visual.js",

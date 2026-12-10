@@ -18,32 +18,17 @@ const G = {
   tiki: { opaque: "tiki", bowl: "M60 66 C52 120 56 182 66 214 L134 214 C144 182 148 120 140 66", rim: [60, 140, 66] },
 };
 
-const INK = "#2b2019";
+const INK = "#1e1c1a";
 let seq = 0;
 
 /** Filtres et motifs partagés par toutes les illustrations (à insérer une seule fois dans la page). */
 export const FILTER_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <filter id="wc-ink" x="-10%" y="-10%" width="120%" height="120%">
     <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-  <filter id="wc-wash" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="9" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="2" result="m"/>
-    <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 1.18" result="mask"/>
-    <feComposite in="d" in2="mask" operator="in"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
   <filter id="wc-soft-1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.8"/></filter>
   <filter id="wc-soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
-  <filter id="wc-grain" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="5"/>
-    <feColorMatrix type="matrix" values="0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0.55 -0.2"/>
-    <feComposite in2="SourceGraphic" operator="in"/>
-  </filter>
-  <pattern id="wc-hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
-    <line x1="0" y1="0" x2="0" y2="4.5" stroke="${INK}" stroke-width="0.8"/>
-  </pattern>
 </defs></svg>`;
 
 function rng(seed) {
@@ -63,7 +48,7 @@ function shade(hex, amt) {
 }
 
 const safeColor = (c, d) => (/^#[0-9a-f]{6}$/i.test(c || "") ? c : d);
-const ink = (w = 1.4) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const ink = (w = 1.2) => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 
 /* ---------------- Garnitures ---------------- */
 function wheel(x, y, r, peel, flesh) {
@@ -172,10 +157,13 @@ function garnishSVG(key, g, ctx) {
 }
 
 /* ---------------- Verre ---------------- */
+const MINT = "#bfe4da";
+
 export function cocktailSVG(c, { size = "", animate = true } = {}) {
   const g = G[c.glass] || G.coupe;
   const id = "v" + ++seq;
   const col = safeColor(c.color, "#d9b56a");
+  const dark = shade(col, -0.32);
   const rnd = rng(c.id || c.name || "x");
   const [l, r, ry] = g.rim;
   const cx = (l + r) / 2;
@@ -191,133 +179,137 @@ export function cocktailSVG(c, { size = "", animate = true } = {}) {
     <clipPath id="${id}b"><path d="${clip}"/></clipPath>
     <clipPath id="${id}l"><rect x="0" y="${fill}" width="200" height="240"/></clipPath>
     <clipPath id="${id}r"><rect x="0" y="${ry - 3}" width="200" height="12"/></clipPath>
-    <linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="${fill}" x2="0" y2="${bottom}"><stop offset="0" stop-color="${shade(col, 0.18)}"/><stop offset=".55" stop-color="${col}"/><stop offset="1" stop-color="${c.color2 ? safeColor(c.color2, col) : shade(col, -0.18)}"/></linearGradient>
-    <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="${fill}" x2="0" y2="${bottom}"><stop offset="0" stop-color="${shade(col, 0.12)}"/><stop offset=".6" stop-color="${col}"/><stop offset="1" stop-color="${c.color2 ? safeColor(c.color2, col) : shade(col, -0.1)}"/></linearGradient>
     <linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="0">${metal(g.opaque)}</linearGradient>
   </defs>`);
 
-  // Tache d'aquarelle en fond + éclaboussures
-  const splashY = (ry + bottom) / 2 + 6;
-  const sx = 100 + (rnd() * 10 - 5), sy = splashY + 4;
-  const srx = Math.min(72, Math.max(56, w * 0.58)), sry = Math.min(86, (bottom - ry) * 0.5 + 28, 226 - sy);
-  const blob = blobPath(sx, sy, srx, sry, rnd);
-  const tint = splashTint(col);
-  p.push(`<g opacity=".5"><path d="${blob}" fill="${tint}" filter="url(#wc-ink)"/><path d="${blob}" fill="none" stroke="${shade(tint, -0.18)}" stroke-width="2.2" opacity=".55" filter="url(#wc-soft-1)"/></g>`);
-  for (let i = 0; i < 6; i++) {
-    const a = rnd() * Math.PI * 2, d = 66 + rnd() * 16;
-    p.push(`<circle cx="${(100 + Math.cos(a) * d).toFixed(1)}" cy="${(splashY + Math.sin(a) * d * 0.9).toFixed(1)}" r="${(0.8 + rnd() * 2.2).toFixed(1)}" fill="${splashTint(col)}" opacity=".7"/>`);
-  }
-
-  // Ombre portée et reflet coloré au sol
-  p.push(`<ellipse cx="104" cy="223" rx="58" ry="6.5" fill="#3a281a" opacity=".22" filter="url(#wc-soft)"/>`);
-  if (!g.opaque) p.push(`<ellipse cx="116" cy="224" rx="34" ry="4.5" fill="${col}" opacity=".35" filter="url(#wc-soft)"/>`);
-
-  // Pied et tige
+  // Pied et tige : lavis vert d'eau + trait fin
   if (g.stem) {
     const [s0, s1] = g.stem;
-    p.push(`<g filter="url(#wc-ink)">
-      <ellipse cx="100" cy="${s1 + 4}" rx="${g.base}" ry="5.5" fill="#eef1ee" fill-opacity=".55" ${ink(1.5)}/>
-      <path d="M97.5 ${s0} C97 ${(s0 + s1) / 2} 96.5 ${s1 - 6} 94 ${s1 + 1} M102.5 ${s0} C103 ${(s0 + s1) / 2} 103.5 ${s1 - 6} 106 ${s1 + 1}" fill="none" ${ink(1.3)}/>
-      <path d="M100 ${s0 + 4} V${s1 - 4}" stroke="#fff" stroke-width="1.4" opacity=".8"/>
-    </g>`);
+    p.push(`<ellipse cx="102" cy="${s1 + 5}" rx="${g.base}" ry="5.5" fill="${MINT}" opacity=".9" filter="url(#wc-ink)"/>
+      <path d="M97 ${s0} C97 ${(s0 + s1) / 2} 96 ${s1 - 5} 93 ${s1 + 1} L107 ${s1 + 1} C104 ${s1 - 5} 103 ${(s0 + s1) / 2} 103 ${s0} Z" fill="${MINT}" opacity=".75"/>
+      <g filter="url(#wc-ink)" fill="none">
+        <ellipse cx="100" cy="${s1 + 4}" rx="${g.base}" ry="5.5" ${ink(1.2)}/>
+        <path d="M${100 - g.base + 6} ${s1 + 5.5} Q100 ${s1 + 9} ${100 + g.base - 6} ${s1 + 5.5}" ${ink(0.7)} opacity=".7"/>
+        <path d="M97.5 ${s0} C97 ${(s0 + s1) / 2} 96.5 ${s1 - 6} 94 ${s1 + 1} M102.5 ${s0} C103 ${(s0 + s1) / 2} 103.5 ${s1 - 6} 106 ${s1 + 1}" ${ink(1.1)}/>
+      </g>`);
   }
 
-  // Éléments derrière le verre
+  // Paille et garnitures piquées derrière
   const tallIce = c.ice === "crushed" && ["highball", "rocks", "tiki", "julep", "mug", "hurricane", "copa"].includes(c.glass);
-  if (tallIce) {
-    const st = `M${cx - 6} ${fill + 60} L${cx + 26} ${ry - 44}`;
-    p.push(`<g filter="url(#wc-ink)"><path d="${st}" stroke="${INK}" stroke-width="8.4" stroke-linecap="round"/><path d="${st}" stroke="#f3ead8" stroke-width="6" stroke-linecap="round"/><path d="${st}" stroke="#c23a3a" stroke-width="6" stroke-dasharray="5 7" opacity=".85"/></g>`);
+  if (tallIce || garn.includes("straw")) {
+    const st = `M${cx - 4} ${fill + 70} L${cx + 26} ${ry - 44}`;
+    p.push(`<g filter="url(#wc-ink)"><path d="${st}" stroke="${INK}" stroke-width="7.4" stroke-linecap="round"/><path d="${st}" stroke="#e2475e" stroke-width="5.4" stroke-linecap="round"/><path d="${st}" stroke="#fff" stroke-width="1.2" opacity=".6" transform="translate(-1.6 0)"/></g>`);
   }
   for (const k of garn) if (["celery", "olive", "onion", "umbrella", "cinnamon"].includes(k)) p.push(garnishSVG(k, g, ctx));
 
   if (g.opaque) {
-    // Mug / timbale opaque : lavis métallique, hachures et bord.
-    if (g.handle) p.push(`<path d="M${r - 3} ${ry + 26} c 30 0 30 66 0 66" fill="none" stroke="${INK}" stroke-width="12.5" filter="url(#wc-ink)"/><path d="M${r - 3} ${ry + 26} c 30 0 30 66 0 66" fill="none" stroke="url(#${id}m)" stroke-width="9.5"/>`);
-    p.push(`<path d="${clip}" fill="url(#${id}m)" filter="url(#wc-wash)"/>`);
-    p.push(`<g clip-path="url(#${id}b)"><rect x="${cx + w * 0.18}" y="${ry}" width="${w}" height="140" fill="url(#wc-hatch)" opacity=".35"/>
-      <rect x="0" y="0" width="200" height="240" fill="#000" filter="url(#wc-grain)" opacity=".5"/>
-      <path d="M${l + 14} ${ry + 14} L${l + 19} 204" stroke="#fff" stroke-width="5" opacity=".45" stroke-linecap="round"/></g>`);
+    if (g.handle) p.push(`<path d="M${r - 3} ${ry + 26} c 30 0 30 66 0 66" fill="none" stroke="${INK}" stroke-width="11" filter="url(#wc-ink)"/><path d="M${r - 3} ${ry + 26} c 30 0 30 66 0 66" fill="none" stroke="url(#${id}m)" stroke-width="8.6"/>`);
+    p.push(`<path d="${clip}" fill="url(#${id}m)" transform="translate(1.5 1)"/>`);
+    p.push(`<g clip-path="url(#${id}b)"><path d="M${l + 13} ${ry + 14} L${l + 18} 204" stroke="#fff" stroke-width="7" opacity=".55" stroke-linecap="round"/>
+      <path d="M${l + 26} ${ry + 20} l2 30" stroke="#fff" stroke-width="2.5" opacity=".5" stroke-linecap="round"/></g>`);
     if (g.opaque === "tiki") p.push(tikiFace(cx, ry));
     if (g.opaque === "silver") p.push(frost(g, rnd));
-    p.push(`<path d="${g.bowl}" fill="none" ${ink(2.2)} filter="url(#wc-ink)"/>`);
-    p.push(`<ellipse cx="${cx}" cy="${ry}" rx="${w / 2}" ry="7" fill="${shade(col, -0.05)}" ${ink(1.8)} filter="url(#wc-ink)"/>`);
+    p.push(hatch(r - 18, bottom - 30, 6, 1));
+    p.push(`<path d="${g.bowl}" fill="none" ${ink(1.5)} filter="url(#wc-ink)"/>`);
+    p.push(`<ellipse cx="${cx}" cy="${ry}" rx="${w / 2}" ry="6.5" fill="${col}" ${ink(1.3)} filter="url(#wc-ink)"/>`);
     if (c.ice && c.ice !== "none") p.push(iceTop(cx, ry, w / 2 - 6, c.ice === "crushed", rnd));
   } else {
-    // Verre : lavis bleuté très léger
-    p.push(`<path d="${clip}" fill="#dfe8ea" opacity=".45" filter="url(#wc-wash)"/>`);
-    // Liquide à l'aquarelle
-    let liquid = `<rect x="0" y="${fill}" width="200" height="240" fill="url(#${id}g)" opacity=".92"/>`;
-    liquid += `<path d="${clip}" fill="none" stroke="${shade(col, -0.35)}" stroke-width="7" opacity=".35"/>`;
+    // Lavis vert d'eau sur les bords du verre
+    let glass = `<path d="${clip}" fill="none" stroke="${MINT}" stroke-width="10" opacity=".8"/>`;
+    // Liquide : aplat légèrement décalé du trait, reflet blanc, remous plus foncés
+    let liquid = `<g transform="translate(1.8 1.2)" filter="url(#wc-ink)"><rect x="0" y="${fill}" width="200" height="240" fill="url(#${id}g)"/></g>`;
+    const hx = l + w * 0.2;
+    liquid += `<path d="M${hx} ${fill + 8} C${hx - 2} ${fill + 40} ${hx + 2} ${bottom - 40} ${hx + 6} ${bottom - 6}" stroke="#fff" stroke-width="${Math.max(5, w * 0.07)}" opacity=".75" fill="none" stroke-linecap="round" filter="url(#wc-ink)"/>`;
+    for (let i = 0; i < 3; i++) {
+      const x0 = l + w * (0.38 + rnd() * 0.35), y0 = fill + 10 + rnd() * Math.max(10, bottom - fill - 30);
+      liquid += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} q ${(8 + rnd() * 10).toFixed(1)} ${(-4 - rnd() * 6).toFixed(1)} ${(14 + rnd() * 10).toFixed(1)} ${(4 + rnd() * 6).toFixed(1)}" stroke="${dark}" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round"/>`;
+    }
     let inside = "";
     if (c.ice === "cubes" || c.ice === "big") inside += cubes(g, c.ice === "big", rnd);
     if (c.ice === "crushed" && c.method !== "blend") inside += crushed(g, fill, rnd);
+    if (c.method === "muddle") inside += muddled(g, fill, bottom, garn, rnd);
     if (c.bubbles) inside += bubbles(g, fill, rnd, animate);
     if (c.foam) {
       const fd = c.foamDepth || 9;
-      const fc = safeColor(c.foamColor, "#f6eedb");
-      inside += `<rect x="0" y="${fill - 1}" width="200" height="${fd}" fill="${fc}"/>`;
-      inside += `<path d="M0 ${fill + fd - 1} q 6 2 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0 t 12 0" fill="none" stroke="${shade(fc, -0.25)}" stroke-width="1" opacity=".7"/>`;
-      for (let i = 0; i < 10; i++) inside += `<circle cx="${(l + 10 + rnd() * (w - 20)).toFixed(1)}" cy="${(fill + 2 + rnd() * (fd - 4)).toFixed(1)}" r="${(0.6 + rnd() * 1.2).toFixed(1)}" fill="none" stroke="${shade(fc, -0.3)}" stroke-width=".6"/>`;
+      const fc = safeColor(c.foamColor, "#fbf7ee");
+      const pts = [];
+      for (let x = 0; x <= 200; x += 10) pts.push([x, fill + fd + (rnd() * 6 - 1)]);
+      let wave = `M0 ${fill + fd}`;
+      for (let i = 1; i < pts.length; i++) wave += ` Q${pts[i][0] - 5} ${pts[i][1].toFixed(1)} ${pts[i][0]} ${fill + fd}`;
+      let back = `M0 ${fill - 1} H200 V${fill + fd}`;
+      for (let i = pts.length - 2; i >= 0; i--) back += ` Q${pts[i + 1][0] - 5} ${pts[i + 1][1].toFixed(1)} ${pts[i][0]} ${fill + fd}`;
+      inside += `<path d="${back} Z" fill="${fc}"/>`;
+      inside += `<path d="${wave}" fill="none" ${ink(0.8)} opacity=".75" filter="url(#wc-ink)"/>`;
+      for (let i = 0; i < 7; i++) inside += `<circle cx="${(l + 12 + rnd() * (w - 24)).toFixed(1)}" cy="${(fill + 2 + rnd() * (fd - 3)).toFixed(1)}" r="${(0.8 + rnd() * 1.1).toFixed(1)}" fill="none" ${ink(0.6)} opacity=".7"/>`;
     }
-    p.push(`<g clip-path="url(#${id}b)">
-      <g clip-path="url(#${id}l)"><g filter="url(#wc-wash)">${liquid}</g>${inside}
-        <rect x="0" y="0" width="200" height="240" fill="#000" filter="url(#wc-grain)" opacity=".45"/>
-        <ellipse cx="${cx}" cy="${fill}" rx="${w}" ry="3.6" fill="${shade(col, 0.45)}" opacity=".9"/>
-        <path d="M${l - 10} ${fill + 0.5} H${r + 10}" stroke="${INK}" stroke-width="1" opacity=".45" filter="url(#wc-ink)"/>
+    p.push(`<g clip-path="url(#${id}b)">${glass}
+      <g clip-path="url(#${id}l)">${liquid}${inside}
+        <path d="M${l - 4} ${fill} Q${cx} ${fill + 3.5} ${r + 4} ${fill}" fill="none" ${ink(0.9)} opacity=".8" filter="url(#wc-ink)"/>
       </g>
       ${c.ice === "crushed" ? crushedTop(cx, fill, w, rnd) : ""}
-      <rect x="0" y="0" width="200" height="240" fill="url(#${id}s)"/>
-      <rect x="${cx + w * 0.16}" y="${ry}" width="${w}" height="${bottom - ry + 10}" fill="url(#wc-hatch)" opacity=".22"/>
-      <path d="M${l + 9} ${ry + 10} Q${l + 11} ${(ry + bottom) / 2} ${l + 19} ${bottom - 12}" stroke="#fff" stroke-width="4.5" fill="none" opacity=".75" stroke-linecap="round" filter="url(#wc-ink)"/>
-      <path d="M${l + 18} ${ry + 14} l1 14" stroke="#fff" stroke-width="2.2" opacity=".7" stroke-linecap="round"/>
+      <path d="M${l + 7} ${ry + 8} Q${l + 9} ${(ry + bottom) / 2} ${l + 15} ${bottom - 10}" stroke="#fff" stroke-width="3" fill="none" opacity=".9" stroke-linecap="round"/>
+      ${hatch(rightEdge(g, bottom - 20) - 10, bottom - 34, 5, 0.9)}
     </g>`);
-    // Fond épais
-    if (g.foot) p.push(`<path d="M${l + 7} 214 L${r - 7} 214 L${r - 7.5} ${214 + g.foot} L${l + 7.5} ${214 + g.foot} Z" fill="#e6eceb" fill-opacity=".7" ${ink(1.5)} filter="url(#wc-ink)"/>`);
-    if (g.handle) p.push(`<path d="M${r - 4} ${ry + 18} c 34 2 34 70 -6 72" fill="none" ${ink(1.6)} filter="url(#wc-ink)"/><path d="M${r - 4} ${ry + 26} c 24 2 24 54 -5 58" fill="none" ${ink(1.2)} filter="url(#wc-ink)"/>`);
-    // Contour à l'encre + second passage plus léger (effet esquisse)
-    p.push(`<g filter="url(#wc-ink)"><path d="${g.bowl}" fill="none" ${ink(2.1)}/>
-      <path d="${g.bowl}" fill="none" ${ink(0.7)} opacity=".45" transform="translate(0.9 -0.7)"/>
-      <ellipse cx="${cx}" cy="${ry}" rx="${w / 2}" ry="4.5" fill="none" ${ink(1.6)}/>
-      <path d="M${l + 3} ${ry + 1.5} Q${cx} ${ry + 6.5} ${r - 3} ${ry + 1.5}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".8"/></g>`);
+    // Fond épais (verres droits)
+    if (g.foot) p.push(`<path d="M${l + 7} 214 L${r - 7} 214 L${r - 7.5} ${214 + g.foot} L${l + 7.5} ${214 + g.foot} Z" fill="${MINT}" ${ink(1.1)} filter="url(#wc-ink)"/><path d="M${l + 12} ${214 + g.foot / 2} H${r - 30}" ${ink(0.6)} opacity=".6"/>`);
+    if (g.handle) p.push(`<path d="M${r - 4} ${ry + 18} c 34 2 34 70 -6 72" fill="none" stroke="${MINT}" stroke-width="6"/><g filter="url(#wc-ink)" fill="none"><path d="M${r - 4} ${ry + 15} c 38 2 38 76 -6 78" ${ink(1.2)}/><path d="M${r - 4} ${ry + 23} c 28 2 28 60 -5 62" ${ink(1.1)}/></g>`);
+    // Traits d'ombre, contour fin et double bord (épaisseur du verre)
+    p.push(`<g filter="url(#wc-ink)" fill="none">
+      <path d="${g.bowl}" ${ink(1.45)}/>
+      <ellipse cx="${cx}" cy="${ry}" rx="${w / 2}" ry="4.2" ${ink(1.2)}/>
+      <path d="M${l + 4} ${ry + 1} Q${cx} ${ry + 6} ${r - 4} ${ry + 1}" ${ink(0.7)} opacity=".8"/>
+    </g>`);
   }
 
-  // Bord givré sucre / sel
+  // Bord givré sucre / sel : bande granuleuse sur le bord
   for (const k of garn) {
     if (k === "sugar-rim" || k === "salt-rim") {
-      const tint = k === "salt-rim" ? "#ffffff" : "#f6e7c4";
-      p.push(`<g clip-path="url(#${id}r)"><path d="${g.bowl}" fill="none" stroke="${INK}" stroke-width="8.5" opacity=".55" filter="url(#wc-ink)"/><path d="${g.bowl}" fill="none" stroke="${tint}" stroke-width="7" stroke-dasharray="1.6 1.4" stroke-linecap="round"/></g>`);
-      p.push(`<ellipse cx="${cx}" cy="${ry}" rx="${w / 2}" ry="4.5" fill="none" stroke="${tint}" stroke-width="4" stroke-dasharray="1.6 1.6" stroke-linecap="round"/>`);
+      const tint = k === "salt-rim" ? "#ffffff" : "#fbf0d2";
+      let grains = "";
+      for (let i = 0; i < 46; i++) {
+        const a = Math.PI * (0.02 + 0.96 * (i / 46)), gx = cx + Math.cos(a) * (w / 2), gy = ry + Math.sin(a) * 4.2 + (rnd() * 3 - 1.5);
+        grains += `<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="${(0.35 + rnd() * 0.5).toFixed(2)}" fill="${INK}" opacity=".6"/>`;
+      }
+      p.push(`<g filter="url(#wc-ink)"><ellipse cx="${cx}" cy="${ry + 1}" rx="${w / 2 + 1}" ry="5.2" fill="none" stroke="${INK}" stroke-width="6.6"/><ellipse cx="${cx}" cy="${ry + 1}" rx="${w / 2 + 1}" ry="5.2" fill="none" stroke="${tint}" stroke-width="4.8"/></g>${grains}`);
     }
   }
 
-  for (const k of garn) if (!["celery", "olive", "onion", "umbrella", "cinnamon", "sugar-rim", "salt-rim"].includes(k)) p.push(garnishSVG(k, g, ctx));
+  for (const k of garn) if (!["celery", "olive", "onion", "umbrella", "cinnamon", "sugar-rim", "salt-rim", "straw"].includes(k)) p.push(garnishSVG(k, g, ctx));
 
   const label = `Illustration : ${c.name || "cocktail"}`;
   return `<svg class="cocktail-svg ${size}" viewBox="0 0 200 240" role="img" aria-label="${label.replace(/"/g, "")}" xmlns="http://www.w3.org/2000/svg">${p.join("")}</svg>`;
 }
 
-function blobPath(cx, cy, rx, ry, rnd) {
-  const n = 11, pts = [];
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2, k = 0.82 + rnd() * 0.3;
-    pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
-  }
-  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  let d = `M${mid(pts[n - 1], pts[0]).map((v) => v.toFixed(1)).join(" ")}`;
-  for (let i = 0; i < n; i++) {
-    const m = mid(pts[i], pts[(i + 1) % n]);
-    d += ` Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`;
-  }
-  return d + "Z";
+function rightEdge(g, y) {
+  // Approximation du bord droit du verre à la hauteur y (verres droits / évasés).
+  const [, r, ry] = g.rim;
+  const bottom = g.stem ? g.stem[0] : 214;
+  const t = Math.min(1, Math.max(0, (y - ry) / (bottom - ry)));
+  const shrink = g.stem ? (r - 100) * t * 0.85 : 7 * t;
+  return r - shrink;
 }
 
-function splashTint(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  const lum = (0.3 * (n >> 16) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255)) / 255;
-  const ch = [n >> 16, (n >> 8) & 255, n & 255];
-  const sat = Math.max(...ch) - Math.min(...ch);
-  if (lum < 0.3) return sat > 50 ? shade(hex, 0.55) : "#c8a27a"; // très foncé : teinte claircie, ou café au lait
-  return shade(hex, lum > 0.8 ? 0.05 : 0.35);
+function muddled(g, fill, bottom, garn, rnd) {
+  const [l, r] = g.rim;
+  const lime = garn.includes("lime-wedge") || garn.includes("lime-wheel");
+  const herb = garn.includes("mint") || garn.includes("basil");
+  let s = "";
+  for (let i = 0; i < 3 && herb; i++) {
+    const x = l + 18 + rnd() * (r - l - 36), y = bottom - 14 - rnd() * Math.max(10, (bottom - fill) * 0.5);
+    s += leaf(x, y, Math.round(rnd() * 160 - 80), 0.85, i % 2 ? "#4f9a52" : "#3d7f40");
+  }
+  for (let i = 0; i < 2 && lime; i++) {
+    const x = l + 22 + rnd() * (r - l - 50), y = bottom - 12 - rnd() * 24;
+    s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${Math.round(rnd() * 90 - 45)})"><path d="M-12 0 A12 12 0 0 1 12 0 Z" fill="#5a952c" ${ink(1)}/><path d="M-9.5 -0.5 A9.5 9.5 0 0 1 9.5 -0.5 Z" fill="#c4e08a"/><path d="M0 -0.5 V-8 M0 -0.5 L-6 -6 M0 -0.5 L6 -6" stroke="#eef6d8" stroke-width="1"/></g>`;
+  }
+  return `<g filter="url(#wc-ink)">${s}</g>`;
+}
+
+function hatch(x, y, n, wgt) {
+  let d = "";
+  for (let i = 0; i < n; i++) d += `M${x - i * 0.6} ${y + i * 4.5} l6 -4 `;
+  return `<path d="${d}" ${ink(wgt * 0.8)} opacity=".75"/>`;
 }
 
 function metalBase(kind) {
@@ -347,7 +339,7 @@ function frost(g, rnd) {
 
 function cube(x, y, s, rot) {
   const cxx = x + s / 2, cyy = y + s / 2;
-  return `<g transform="rotate(${rot} ${cxx.toFixed(1)} ${cyy.toFixed(1)})"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s}" height="${s}" rx="4" fill="#fff" fill-opacity=".32" stroke="${INK}" stroke-opacity=".55" stroke-width="1"/><path d="M${(x + 4).toFixed(1)} ${(y + s * 0.35).toFixed(1)} v-${(s * 0.2).toFixed(1)} q0 -2 2 -2 h${(s * 0.25).toFixed(1)}" stroke="#fff" stroke-width="1.6" fill="none" opacity=".85"/></g>`;
+  return `<g transform="rotate(${rot} ${cxx.toFixed(1)} ${cyy.toFixed(1)})" filter="url(#wc-ink)"><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s}" height="${s}" rx="${(s * 0.28).toFixed(1)}" fill="#fff" fill-opacity=".28" stroke="${INK}" stroke-width=".9"/><path d="M${(x + s * 0.62).toFixed(1)} ${(y + s - 3).toFixed(1)} q${(s * 0.3).toFixed(1)} -2 ${(s * 0.32).toFixed(1)} ${(-s * 0.4).toFixed(1)}" stroke="${MINT}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M${(x + 5).toFixed(1)} ${(y + s * 0.4).toFixed(1)} q1 -${(s * 0.22).toFixed(1)} ${(s * 0.25).toFixed(1)} -${(s * 0.25).toFixed(1)}" stroke="${INK}" stroke-width=".6" fill="none" opacity=".7"/></g>`;
 }
 
 function cubes(g, big, rnd) {
@@ -372,7 +364,7 @@ function crushed(g, fill, rnd) {
   const [x1, , x2] = g.ice || [60, 0, 140];
   for (let i = 0; i < 60; i++) {
     const x = x1 + rnd() * (x2 - x1), y = fill + rnd() * 140, s = 4 + rnd() * 6;
-    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s.toFixed(1)}" height="${(s * 0.8).toFixed(1)}" rx="1.5" fill="#fff" fill-opacity="${(0.25 + rnd() * 0.3).toFixed(2)}" stroke="${INK}" stroke-opacity=".3" stroke-width=".6" transform="rotate(${(rnd() * 90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${s.toFixed(1)}" height="${(s * 0.8).toFixed(1)}" rx="2.5" fill="#fff" fill-opacity="${(0.35 + rnd() * 0.3).toFixed(2)}" stroke="${INK}" stroke-opacity=".6" stroke-width=".6" transform="rotate(${(rnd() * 90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
   }
   return out;
 }
@@ -381,7 +373,7 @@ function crushedTop(cx, y, w, rnd) {
   let out = "";
   for (let i = 0; i < 26; i++) {
     const x = cx - w / 2.6 + rnd() * (w / 1.3), yy = y - 3 - rnd() * 8, s = 4 + rnd() * 5;
-    out += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${s.toFixed(1)}" height="${(s * 0.8).toFixed(1)}" rx="1.5" fill="#f7fafb" stroke="${INK}" stroke-opacity=".45" stroke-width=".7" transform="rotate(${(rnd() * 90).toFixed(0)} ${x.toFixed(1)} ${yy.toFixed(1)})"/>`;
+    out += `<rect x="${x.toFixed(1)}" y="${yy.toFixed(1)}" width="${s.toFixed(1)}" height="${(s * 0.8).toFixed(1)}" rx="2.5" fill="#fff" stroke="${INK}" stroke-opacity=".7" stroke-width=".7" transform="rotate(${(rnd() * 90).toFixed(0)} ${x.toFixed(1)} ${yy.toFixed(1)})"/>`;
   }
   return out;
 }
@@ -397,7 +389,7 @@ function bubbles(g, fill, rnd, animate) {
   for (let i = 0; i < 14; i++) {
     const x = x1 + rnd() * (x2 - x1), y = fill + 10 + rnd() * 140;
     const d = (rnd() * 4).toFixed(2);
-    out += `<circle class="${animate ? "bubble" : ""}" style="animation-delay:-${d}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.1 + rnd() * 1.8).toFixed(1)}" fill="#fff" fill-opacity=".6" stroke="${INK}" stroke-opacity=".4" stroke-width=".5"/>`;
+    out += `<circle class="${animate ? "bubble" : ""}" style="animation-delay:-${d}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.1 + rnd() * 1.8).toFixed(1)}" fill="none" stroke="${INK}" stroke-opacity=".75" stroke-width=".7"/>`;
   }
   return out;
 }
