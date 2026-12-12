@@ -1,17 +1,14 @@
 # Illustrations Canva : où on en est
 
-**108 / 177** cocktails illustrés (dossier `images/`), 69 restants.
+**113 / 177** cocktails illustrés (dossier `images/`), 64 restants.
 
 ## Déjà générés dans Canva, pas encore intégrés à l'app
-Ids Canva en fin de `media.txt` :
-sloe-gin-fizz, dirty-martini, white-russian, screwdriver.
-→ Les placer dans les emplacements, exporter, puis lancer `dl.py` et `sync.sh`.
+Aucun.
 
 ## À générer (ordre de `prompts.json`)
-sloe-gin-fizz dirty-martini white-russian screwdriver harvey-wallbanger salty-dog kamikaze pornstar-martini appletini caipiroska blue-lagoon painkiller jungle-bird hurricane el-presidente hotel-nacional air-mail queens-park-swizzle ti-punch planteur blue-hawaii nuclear-daiquiri corn-n-oil batida-de-coco el-diablo batanga oaxaca-old-fashioned division-bell siesta mezcal-mule bloody-maria rob-roy blood-and-sand bobby-burns brooklyn ward-eight gold-rush brown-derby old-pal scofflaw godfather hot-toddy whisky-highball remember-the-maine red-hook jack-rose champs-elysees japanese-cocktail pisco-punch chilcano kir-royal hugo negroni-sbagliato garibaldi death-in-the-afternoon bamboo adonis sherry-cobbler pimms-cup amaretto-sour chartreuse-swizzle nojito shirley-temple virgin-colada virgin-mary roy-rogers arnold-palmer cucumber-cooler virgin-sunrise
+salty-dog kamikaze pornstar-martini appletini caipiroska blue-lagoon painkiller jungle-bird hurricane el-presidente hotel-nacional air-mail queens-park-swizzle ti-punch planteur blue-hawaii nuclear-daiquiri corn-n-oil batida-de-coco el-diablo batanga oaxaca-old-fashioned division-bell siesta mezcal-mule bloody-maria rob-roy blood-and-sand bobby-burns brooklyn ward-eight gold-rush brown-derby old-pal scofflaw godfather hot-toddy whisky-highball remember-the-maine red-hook jack-rose champs-elysees japanese-cocktail pisco-punch chilcano kir-royal hugo negroni-sbagliato garibaldi death-in-the-afternoon bamboo adonis sherry-cobbler pimms-cup amaretto-sour chartreuse-swizzle nojito shirley-temple virgin-colada virgin-mary roy-rogers arnold-palmer cucumber-cooler virgin-sunrise
 
 Ajustements de prompt à prévoir :
-- harvey-wallbanger, salty-dog, kamikaze, appletini : relancer (refusés à cause de la limite de débit).
 - pornstar-martini : ne pas citer le nom (filtre Canva). Décrire « passion fruit and vanilla vodka martini ».
 
 ## Méthode
@@ -24,3 +21,5 @@ Ajustements de prompt à prévoir :
    Exporter en PNG, largeur 1000, sur les pages utilisées.
 4. `lasturls.py u.txt`, puis `dl.py ids u.txt`, puis `sheet.py ids planche.png` (vérification visuelle), puis `sync.sh`.
    `dl.py` et `sync.sh` attendent des chemins de scratchpad : à adapter.
+
+Note : le quota IA mensuel de Canva Pro semble épuisé. Il se réinitialise à la date de renouvellement de l'abonnement.
