@@ -80,6 +80,7 @@ export const ILLUSTRATED = new Set([
   "pina-colada",
   "pisco-sour",
   "planters-punch",
+  "pornstar-martini",
   "porto-flip",
   "ramos-fizz",
   "red-snapper",
