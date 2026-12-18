@@ -56,6 +56,7 @@ export const ILLUSTRATED = new Set([
   "irish-coffee",
   "jasmine",
   "john-collins",
+  "jungle-bird",
   "kir",
   "last-word",
   "lemon-drop-martini",
